@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Register your organisation | TriNova Institute</title>
+  <meta name="description" content="Register your organisation for a TriNova leadership and transformation programme.">
+  <meta name="theme-color" content="#0b1923">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div data-header></div>
+  <main id="main">
+    <section class="page-hero" style="padding-bottom:120px">
+      <div class="wrap">
+        <p class="crumbs"><a href="/">Home</a> / Registration</p>
+        <p class="eyebrow">Organisation registration</p>
+        <h1 id="title">Register your organisation</h1>
+        <p class="lede" id="intro">Create your organisation account and book your first programme in one go. Already registered? <a href="/login?next=/register" style="color:var(--gold)">Sign in</a> to book faster.</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0;margin-top:-80px">
+      <div class="wrap" style="max-width:860px">
+        <div class="card" id="reg-card">
+          <ol class="stepper" id="stepper"></ol>
+          <div class="alert bad" id="err" hidden></div>
+
+          <form id="reg-form" novalidate>
+            <!-- Step: organisation -->
+            <fieldset class="form-step" data-step="org" style="border:0;padding:0;margin:0">
+              <legend class="sr-only">Organisation details</legend>
+              <h2 style="font-size:1.6rem">Your organisation</h2>
+              <div class="form-grid">
+                <div class="field full">
+                  <label for="c-name">Organisation name <span class="req">*</span></label>
+                  <input id="c-name" name="name" autocomplete="organization" required minlength="2" maxlength="160">
+                  <span class="err">Enter your organisation&rsquo;s name.</span>
+                </div>
+                <div class="field">
+                  <label for="c-industry">Sector</label>
+                  <select id="c-industry" name="industry">
+                    <option value="">Select a sector</option>
+                    <option>Banking &amp; financial services</option><option>Oil, gas &amp; energy</option><option>Government &amp; public sector</option>
+                    <option>Education</option><option>Healthcare</option><option>Technology &amp; telecoms</option><option>Manufacturing</option>
+                    <option>Professional services</option><option>Non-profit &amp; faith-based</option><option>Retail &amp; consumer</option><option>Other</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="c-size">Number of employees</label>
+                  <select id="c-size" name="size">
+                    <option value="">Select a range</option>
+                    <option>1–49</option><option>50–249</option><option>250–999</option><option>1,000–4,999</option><option>5,000+</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="c-country">Country <span class="req">*</span></label>
+                  <input id="c-country" name="country" autocomplete="country-name" required value="Nigeria">
+                  <span class="err">Enter your country.</span>
+                </div>
+                <div class="field">
+                  <label for="c-city">City</label>
+                  <input id="c-city" name="city" autocomplete="address-level2">
+                </div>
+                <div class="field full">
+                  <label for="c-address">Address</label>
+                  <input id="c-address" name="address" autocomplete="street-address">
+                </div>
+                <div class="field full">
+                  <label for="c-website">Website</label>
+                  <input id="c-website" name="website" type="text" inputmode="url" placeholder="www.example.com">
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- Step: contact -->
+            <fieldset class="form-step" data-step="contact" style="border:0;padding:0;margin:0" hidden>
+              <legend class="sr-only">Main contact and account</legend>
+              <h2 style="font-size:1.6rem">Main contact &amp; sign-in</h2>
+              <p class="muted">This person manages registrations for your organisation and receives confirmations.</p>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="u-name">Full name <span class="req">*</span></label>
+                  <input id="u-name" name="name" autocomplete="name" required minlength="2">
+                  <span class="err">Enter the contact&rsquo;s name.</span>
+                </div>
+                <div class="field">
+                  <label for="u-title">Job title</label>
+                  <input id="u-title" name="job_title" autocomplete="organization-title" placeholder="e.g. HR Manager">
+                </div>
+                <div class="field">
+                  <label for="u-email">Work email <span class="req">*</span></label>
+                  <input id="u-email" name="email" type="email" autocomplete="email" required>
+                  <span class="err">Enter a valid email address.</span>
+                </div>
+                <div class="field">
+                  <label for="u-phone">Phone <span class="req">*</span></label>
+                  <input id="u-phone" name="phone" type="tel" autocomplete="tel" required minlength="7">
+                  <span class="err">Enter a phone number.</span>
+                </div>
+                <div class="field">
+                  <label for="u-pw">Create password <span class="req">*</span> <span class="hint">8+ characters</span></label>
+                  <input id="u-pw" name="password" type="password" autocomplete="new-password" required minlength="8">
+                  <span class="err">Use at least 8 characters.</span>
+                </div>
+                <div class="field">
+                  <label for="u-pw2">Confirm password <span class="req">*</span></label>
+                  <input id="u-pw2" type="password" autocomplete="new-password" required minlength="8">
+                  <span class="err">Passwords do not match.</span>
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- Step: programme -->
+            <fieldset class="form-step" data-step="programme" style="border:0;padding:0;margin:0" hidden>
+              <legend class="sr-only">Programme and dates</legend>
+              <h2 style="font-size:1.6rem">Programme &amp; dates</h2>
+              <p class="label" style="margin:18px 0 10px">Which programme? <span class="req">*</span></p>
+              <div class="choices" id="prog-choices"><div class="skeleton" style="min-height:120px"></div></div>
+              <div id="cohort-wrap" hidden>
+                <p class="label" style="margin:26px 0 10px">Choose a date <span class="req">*</span></p>
+                <div class="choices" id="cohort-choices"></div>
+              </div>
+              <div class="form-grid" id="pref-wrap" style="margin-top:18px" hidden>
+                <div class="field">
+                  <label for="r-start">Preferred start</label>
+                  <input id="r-start" type="month">
+                </div>
+                <div class="field">
+                  <label for="r-mode">Preferred format</label>
+                  <select id="r-mode"><option value="">No preference</option><option>In-person</option><option>Virtual</option><option>Hybrid</option></select>
+                </div>
+              </div>
+              <div class="form-grid" style="margin-top:22px">
+                <div class="field">
+                  <label for="r-count">Number of participants <span class="req">*</span></label>
+                  <input id="r-count" type="number" min="1" max="5000" inputmode="numeric" required>
+                  <span class="err" id="count-err">Enter how many people will attend.</span>
+                </div>
+                <div class="field full">
+                  <label for="r-obj">What do you want this programme to achieve?</label>
+                  <textarea id="r-obj" maxlength="3000" placeholder="Your goals, the teams involved, anything we should know"></textarea>
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- Step: review -->
+            <fieldset class="form-step" data-step="review" style="border:0;padding:0;margin:0" hidden>
+              <legend class="sr-only">Review and submit</legend>
+              <h2 style="font-size:1.6rem">Review &amp; submit</h2>
+              <div class="summary" id="summary"></div>
+              <label class="choice" style="margin-top:20px">
+                <input type="checkbox" id="agree" required>
+                <span><span class="t">I confirm these details are correct</span><br><span class="s">and I am authorised to register this organisation. Seats are confirmed by our team by email.</span></span>
+              </label>
+            </fieldset>
+
+            <div class="form-nav">
+              <button type="button" class="btn btn-outline" id="back" hidden>Back</button>
+              <span></span>
+              <button type="submit" class="btn btn-dark" id="next">Continue <span data-icon="arrow"></span></button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card" id="done" hidden style="text-align:center">
+          <div style="width:64px;height:64px;border-radius:50%;background:#e3f3ea;color:var(--ok);display:grid;place-items:center;margin:0 auto 18px" data-icon="check"></div>
+          <p class="eyebrow" style="justify-content:center">Registration received</p>
+          <h2>Thank you. You are on the list.</h2>
+          <p class="lede" style="margin:0 auto 10px">Your reference is <strong id="done-ref"></strong>. We have emailed a summary, and our team will confirm your seats shortly.</p>
+          <p class="muted">Next: add the names of the people attending. You can do this now or later.</p>
+          <div class="row-actions" style="justify-content:center">
+            <a class="btn btn-gold" href="/portal" id="done-portal">Add participants <span data-icon="arrow"></span></a>
+            <a class="btn btn-outline" href="/register">Register another programme</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div data-footer></div>
+  <script src="/js/site.js"></script>
+  <script src="/js/register.js"></script>
+</body>
+</html>

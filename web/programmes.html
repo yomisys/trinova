@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Programmes | TriNova Institute</title>
+  <meta name="description" content="Leadership and transformation programmes for organisations, with open cohort dates. Register your organisation online.">
+  <meta name="theme-color" content="#0b1923">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div data-header></div>
+  <main id="main">
+    <section class="page-hero">
+      <div class="wrap">
+        <p class="crumbs"><a href="/">Home</a> / Programmes</p>
+        <p class="eyebrow">Programmes</p>
+        <h1>Programmes for every level of your organisation</h1>
+        <p class="lede">From personal excellence to enterprise-wide change. Choose a tier, see open dates and register your organisation online.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="filters" role="group" aria-label="Filter by sphere">
+          <button type="button" data-f="" aria-pressed="true">All programmes</button>
+          <button type="button" data-f="people" aria-pressed="false">Transform People</button>
+          <button type="button" data-f="institutions" aria-pressed="false">Transform Institutions</button>
+          <button type="button" data-f="nations" aria-pressed="false">Transform Nations</button>
+        </div>
+        <div id="list"><div class="skeleton"></div></div>
+      </div>
+    </section>
+
+    <section class="section-tight" style="padding-top:0">
+      <div class="wrap">
+        <div class="cta-band">
+          <div>
+            <h2>Prefer your own dates?</h2>
+            <p>Every programme can be delivered in-house for your organisation, in person or online.</p>
+          </div>
+          <div class="acts">
+            <a class="btn btn-gold" href="/register">Register &amp; request dates</a>
+            <a class="btn btn-ghost" href="/contact">Ask a question</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div data-footer></div>
+  <script src="/js/site.js"></script>
+  <script>
+  (function () {
+    var TN = window.TN, all = [];
+    function render(f) {
+      var list = all.filter(function (p) { return !f || p.sphere === f; });
+      document.getElementById("list").innerHTML = list.map(function (p) {
+        var cohorts = p.next_cohorts.length
+          ? '<div class="cohort-list">' + p.next_cohorts.map(function (c) { return TN.cohortRow(c, { programmeName: p.name }); }).join("") + "</div>"
+          : '<div class="alert info">No public cohort is scheduled yet. Register and request in-house dates, and we will arrange a schedule with you.</div>';
+        return '<article class="card reveal" style="margin-bottom:26px;box-shadow:none">' +
+          '<div class="detail-grid" style="gap:36px">' +
+          "<div>" +
+          '<div class="tier" style="display:flex;gap:12px;align-items:center;margin-bottom:12px"><span class="muted" style="font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:.76rem">' + TN.esc(p.tier) + '</span><span class="chip ' + p.sphere + '">' + TN.SPHERE[p.sphere] + "</span></div>" +
+          '<h2 style="font-size:2rem">' + TN.esc(p.name) + "</h2>" +
+          '<p class="lede" style="font-size:1.05rem">' + TN.esc(p.focus) + "</p>" +
+          '<p class="muted"><strong style="color:var(--text)">Modules:</strong> ' + p.modules.map(TN.esc).join(" &middot; ") + "</p>" +
+          '<div class="row-actions"><a class="btn btn-dark" href="/programmes/' + p.slug + '">Programme details ' + TN.icon("arrow") + '</a><a class="btn btn-outline" href="/register?programme=' + p.slug + '">Register</a></div>' +
+          "</div>" +
+          '<div><p class="label" style="margin-bottom:10px">Next dates</p>' + cohorts + "</div>" +
+          "</div></article>";
+      }).join("");
+      TN.reveal();
+    }
+    document.querySelectorAll("[data-f]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        document.querySelectorAll("[data-f]").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+        render(b.getAttribute("data-f"));
+      });
+    });
+    TN.api("/api/programmes").then(function (l) { all = l; render(""); })
+      .catch(function () { document.getElementById("list").innerHTML = '<p class="alert bad">Programmes could not be loaded. Please refresh.</p>'; });
+  })();
+  </script>
+</body>
+</html>

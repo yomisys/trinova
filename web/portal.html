@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Organisation portal | TriNova</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0b1923">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div data-header></div>
+  <main id="main" class="app-shell">
+    <div class="wrap">
+      <div class="app-head">
+        <div>
+          <p class="eyebrow" id="org-name">Organisation portal</p>
+          <h1 id="hello">Your registrations</h1>
+          <p id="sub">Book programmes, name participants and track confirmations.</p>
+        </div>
+        <div class="row-actions" style="margin:0">
+          <a class="btn btn-gold" href="/register">Register for a programme <span data-icon="plus"></span></a>
+          <button class="btn btn-outline" id="logout" type="button">Sign out</button>
+        </div>
+      </div>
+
+      <div class="tabs" role="tablist">
+        <button role="tab" aria-selected="true" data-tab="regs">Registrations <span class="count" id="reg-count">0</span></button>
+        <button role="tab" aria-selected="false" data-tab="profile">Organisation profile</button>
+      </div>
+
+      <section data-panel="regs">
+        <div class="stats" id="stats"></div>
+        <div id="regs"><div class="skeleton"></div></div>
+      </section>
+
+      <section data-panel="profile" hidden>
+        <div class="detail-grid" style="gap:28px">
+          <form class="card" id="profile" novalidate style="box-shadow:none">
+            <h2 style="font-size:1.5rem">Organisation &amp; contact</h2>
+            <div class="form-grid">
+              <div class="field full"><label for="p-cname">Organisation name <span class="req">*</span></label><input id="p-cname" required minlength="2"><span class="err">Enter the organisation name.</span></div>
+              <div class="field"><label for="p-industry">Sector</label><input id="p-industry"></div>
+              <div class="field"><label for="p-size">Employees</label><input id="p-size"></div>
+              <div class="field"><label for="p-country">Country</label><input id="p-country"></div>
+              <div class="field"><label for="p-city">City</label><input id="p-city"></div>
+              <div class="field full"><label for="p-address">Address</label><input id="p-address"></div>
+              <div class="field full"><label for="p-website">Website</label><input id="p-website"></div>
+              <div class="field"><label for="p-name">Contact name <span class="req">*</span></label><input id="p-name" required minlength="2"><span class="err">Enter the contact name.</span></div>
+              <div class="field"><label for="p-title">Job title</label><input id="p-title"></div>
+              <div class="field"><label for="p-email">Sign-in email</label><input id="p-email" disabled></div>
+              <div class="field"><label for="p-phone">Phone</label><input id="p-phone" type="tel"></div>
+            </div>
+            <div class="row-actions"><button class="btn btn-dark" type="submit">Save changes</button></div>
+            <p class="form-status" id="profile-status" role="status"></p>
+          </form>
+          <form class="card" id="pw" novalidate style="box-shadow:none">
+            <h2 style="font-size:1.5rem">Change password</h2>
+            <div class="field" style="margin-bottom:14px"><label for="pw-cur">Current password</label><input id="pw-cur" type="password" autocomplete="current-password" required><span class="err">Enter your current password.</span></div>
+            <div class="field" style="margin-bottom:14px"><label for="pw-new">New password <span class="hint">8+ characters</span></label><input id="pw-new" type="password" autocomplete="new-password" required minlength="8"><span class="err">Use at least 8 characters.</span></div>
+            <button class="btn btn-outline" type="submit">Update password</button>
+            <p class="form-status" id="pw-status" role="status"></p>
+          </form>
+        </div>
+      </section>
+    </div>
+  </main>
+  <div data-footer></div>
+  <script src="/js/site.js"></script>
+  <script src="/js/portal.js"></script>
+</body>
+</html>

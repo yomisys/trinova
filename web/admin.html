@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin | TriNova</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0b1923">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div data-header></div>
+  <main id="main" class="app-shell">
+    <div class="wrap">
+      <div id="gate" hidden>
+        <form class="card" id="admin-login" novalidate style="max-width:440px;margin:40px auto">
+          <p class="eyebrow">Administration</p>
+          <h1 style="font-size:2rem">Admin sign in</h1>
+          <div class="alert bad" id="login-err" hidden></div>
+          <div class="field" style="margin-bottom:14px"><label for="a-email">Email</label><input id="a-email" type="email" autocomplete="username" required><span class="err">Enter your email.</span></div>
+          <div class="field" style="margin-bottom:20px"><label for="a-pw">Password</label><input id="a-pw" type="password" autocomplete="current-password" required><span class="err">Enter your password.</span></div>
+          <button class="btn btn-dark" type="submit" style="width:100%">Sign in</button>
+        </form>
+      </div>
+
+      <div id="app" hidden>
+        <div class="app-head">
+          <div>
+            <p class="eyebrow">Administration</p>
+            <h1>Registrations desk</h1>
+            <p>Confirm seats, schedule cohorts and follow up enquiries.</p>
+          </div>
+          <div class="row-actions" style="margin:0">
+            <a class="btn btn-outline btn-sm" href="/api/admin/export/registrations.csv"><span data-icon="download"></span> Registrations CSV</a>
+            <a class="btn btn-outline btn-sm" href="/api/admin/export/participants.csv"><span data-icon="download"></span> Participants CSV</a>
+            <button class="btn btn-dark btn-sm" id="logout" type="button">Sign out</button>
+          </div>
+        </div>
+
+        <div class="tabs" role="tablist">
+          <button role="tab" aria-selected="true" data-tab="overview">Overview</button>
+          <button role="tab" aria-selected="false" data-tab="registrations">Registrations <span class="count" id="c-reg"></span></button>
+          <button role="tab" aria-selected="false" data-tab="companies">Organisations <span class="count" id="c-co"></span></button>
+          <button role="tab" aria-selected="false" data-tab="cohorts">Cohorts</button>
+          <button role="tab" aria-selected="false" data-tab="enquiries">Enquiries <span class="count" id="c-enq"></span></button>
+        </div>
+
+        <section data-panel="overview">
+          <div class="stats" id="stats"></div>
+          <div class="detail-grid" style="gap:28px">
+            <div>
+              <h2 style="font-size:1.4rem">Newest registrations</h2>
+              <div class="table-wrap"><table class="dtable" id="recent"></table></div>
+            </div>
+            <div>
+              <h2 style="font-size:1.4rem">Upcoming cohorts</h2>
+              <div id="upcoming" class="card" style="box-shadow:none;padding:20px"></div>
+            </div>
+          </div>
+        </section>
+
+        <section data-panel="registrations" hidden>
+          <div class="toolbar">
+            <input type="search" id="f-q" placeholder="Search company, reference, email" aria-label="Search registrations">
+            <select id="f-status" aria-label="Status"><option value="">All statuses</option><option>submitted</option><option>confirmed</option><option>completed</option><option>cancelled</option></select>
+            <select id="f-prog" aria-label="Programme"><option value="">All programmes</option></select>
+          </div>
+          <div class="table-wrap"><table class="dtable" id="reg-table"></table></div>
+        </section>
+
+        <section data-panel="companies" hidden>
+          <div class="table-wrap"><table class="dtable" id="co-table"></table></div>
+        </section>
+
+        <section data-panel="cohorts" hidden>
+          <div class="toolbar"><span class="spacer"></span><button class="btn btn-gold btn-sm" id="new-cohort" type="button"><span data-icon="plus"></span> New cohort</button></div>
+          <div class="table-wrap"><table class="dtable" id="cohort-table"></table></div>
+        </section>
+
+        <section data-panel="enquiries" hidden>
+          <div class="table-wrap"><table class="dtable" id="enq-table"></table></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <div class="drawer-bg" id="drawer-bg"></div>
+  <aside class="drawer" id="drawer" aria-modal="true" role="dialog" aria-labelledby="drawer-title">
+    <button class="close" type="button" id="drawer-close" aria-label="Close">&times;</button>
+    <div id="drawer-body"></div>
+  </aside>
+
+  <script src="/js/site.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

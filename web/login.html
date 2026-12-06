@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in | TriNova Institute</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0b1923">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div data-header></div>
+  <main id="main" class="auth-wrap">
+    <div class="auth-side">
+      <p class="eyebrow">Organisation portal</p>
+      <h1>Welcome back.</h1>
+      <p class="lede">Sign in to book programmes, add your participants and follow every registration for your organisation.</p>
+    </div>
+    <div class="auth-main">
+      <form class="card" id="login" novalidate style="max-width:460px;width:100%">
+        <h2 style="font-size:1.7rem">Sign in</h2>
+        <div class="alert bad" id="err" hidden></div>
+        <div class="field" style="margin-bottom:16px">
+          <label for="email">Email</label>
+          <input id="email" type="email" autocomplete="email" required>
+          <span class="err">Enter your email address.</span>
+        </div>
+        <div class="field" style="margin-bottom:22px">
+          <label for="pw">Password</label>
+          <input id="pw" type="password" autocomplete="current-password" required>
+          <span class="err">Enter your password.</span>
+        </div>
+        <button class="btn btn-dark" type="submit" style="width:100%">Sign in</button>
+        <p class="muted" style="margin:20px 0 0">New organisation? <a href="/register" class="text-link">Register here</a></p>
+        <p class="muted" style="margin:8px 0 0">Forgotten your password? <a href="/contact?interest=Password%20reset" class="text-link">Ask us to reset it</a></p>
+      </form>
+    </div>
+  </main>
+  <script src="/js/site.js"></script>
+  <script>
+  (function () {
+    var TN = window.TN, f = document.getElementById("login"), err = document.getElementById("err");
+    var next = new URLSearchParams(location.search).get("next") || "";
+    if (!/^\/[a-z]/.test(next)) next = "";
+    f.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (!TN.validate(f)) return;
+      var b = f.querySelector("button");
+      b.disabled = true; b.textContent = "Signing in…"; err.hidden = true;
+      TN.api("/api/auth/login", { method: "POST", body: { email: f.email.value, password: f.pw.value } }).then(function (r) {
+        location.href = next || (r.role === "admin" ? "/admin" : "/portal");
+      }).catch(function (x) {
+        err.textContent = x.message; err.hidden = false;
+        b.disabled = false; b.textContent = "Sign in";
+      });
+    });
+    TN.me().then(function (m) { if (m.user) location.replace(next || (m.user.role === "admin" ? "/admin" : "/portal")); });
+  })();
+  </script>
+</body>
+</html>

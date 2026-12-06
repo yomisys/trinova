@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact | TriNova Institute</title>
+  <meta name="description" content="Speak with TriNova about programmes, in-house delivery and public sector partnerships.">
+  <meta name="theme-color" content="#0b1923">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div data-header></div>
+  <main id="main">
+    <section class="page-hero">
+      <div class="wrap">
+        <p class="crumbs"><a href="/">Home</a> / Contact</p>
+        <p class="eyebrow">Contact</p>
+        <h1>Speak with us</h1>
+        <p class="lede">Questions about a programme, in-house delivery for your organisation or a public sector partnership. We reply within two working days.</p>
+      </div>
+    </section>
+    <section class="section">
+      <div class="wrap detail-grid">
+        <form class="card" id="enquiry" novalidate>
+          <h2 style="font-size:1.6rem">Send an enquiry</h2>
+          <div class="form-grid">
+            <div class="field"><label for="q-name">Full name <span class="req">*</span></label><input id="q-name" autocomplete="name" required minlength="2"><span class="err">Enter your name.</span></div>
+            <div class="field"><label for="q-org">Organisation</label><input id="q-org" autocomplete="organization"></div>
+            <div class="field"><label for="q-email">Email <span class="req">*</span></label><input id="q-email" type="email" autocomplete="email" required><span class="err">Enter a valid email address.</span></div>
+            <div class="field"><label for="q-phone">Phone</label><input id="q-phone" type="tel" autocomplete="tel"></div>
+            <div class="field full"><label for="q-interest">I am interested in</label>
+              <select id="q-interest">
+                <option value="">Select a topic</option>
+                <option>Introduction to Transformation</option><option>Leadership Pipeline</option><option>Executive Transformation</option>
+                <option>Enterprise-Wide Transformation</option><option>The Complete Transformation Journey</option>
+                <option>In-house delivery</option><option>Public sector partnership</option><option>Password reset</option><option>Something else</option>
+              </select></div>
+            <div class="field full"><label for="q-msg">Message <span class="req">*</span></label><textarea id="q-msg" required minlength="5" placeholder="Your goals, team size, preferred dates and format"></textarea><span class="err">Tell us a little about what you need.</span></div>
+            <div class="hp" aria-hidden="true"><label for="q-web">Website</label><input id="q-web" tabindex="-1" autocomplete="off"></div>
+          </div>
+          <div class="row-actions"><button class="btn btn-gold" type="submit">Send enquiry <span data-icon="arrow"></span></button></div>
+          <p class="form-status" id="q-status" role="status" aria-live="polite"></p>
+        </form>
+        <aside class="detail-aside" style="box-shadow:none">
+          <h3>Ready to book?</h3>
+          <p class="muted">Organisations can register online and book seats directly. No enquiry needed.</p>
+          <a class="btn btn-dark" href="/register">Register your organisation</a>
+          <hr style="border:0;border-top:1px solid var(--line);margin:24px 0">
+          <dl>
+            <div><dt>Delivery</dt><dd>In-person retreats, workshops, virtual and hybrid programmes</dd></div>
+            <div><dt>Structure</dt><dd>Four progressive tiers, booked individually or as the complete journey</dd></div>
+            <div><dt>In-house</dt><dd>Every programme can run at your premises on your dates</dd></div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+  </main>
+  <div data-footer></div>
+  <script src="/js/site.js"></script>
+  <script>
+  (function () {
+    var TN = window.TN, f = document.getElementById("enquiry"), st = document.getElementById("q-status");
+    var interest = new URLSearchParams(location.search).get("interest");
+    if (interest) {
+      var sel = document.getElementById("q-interest");
+      if (![].some.call(sel.options, function (o) { return o.value === interest; })) sel.add(new Option(interest, interest));
+      sel.value = interest;
+    }
+    TN.me().then(function (m) {
+      if (m.user && m.user.role === "company") {
+        document.getElementById("q-name").value = m.user.name;
+        document.getElementById("q-email").value = m.user.email;
+        document.getElementById("q-phone").value = m.user.phone;
+        document.getElementById("q-org").value = m.company.name;
+      }
+    });
+    f.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (!TN.validate(f)) return;
+      var b = f.querySelector("button[type=submit]");
+      b.disabled = true;
+      TN.api("/api/enquiries", { method: "POST", body: {
+        name: f.querySelector("#q-name").value, organization: f.querySelector("#q-org").value, email: f.querySelector("#q-email").value,
+        phone: f.querySelector("#q-phone").value, interest: f.querySelector("#q-interest").value, message: f.querySelector("#q-msg").value,
+        website: f.querySelector("#q-web").value } }).then(function () {
+        f.reset();
+        TN.setStatus(st, "Thank you. Your enquiry has been sent and we will reply within two working days.", "ok");
+      }).catch(function (x) { TN.setStatus(st, x.message, "bad"); }).then(function () { b.disabled = false; });
+    });
+  })();
+  </script>
+</body>
+</html>

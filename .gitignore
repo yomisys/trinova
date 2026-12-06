@@ -1,0 +1,10 @@
+*.db
+*.db-wal
+*.db-shm
+admin_credentials.txt
+outbox.log
+__pycache__/
+tests/shots/
+.env
+.pytest_cache/
+server.log

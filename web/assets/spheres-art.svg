@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <radialGradient id="g" cx="62%" cy="48%" r="70%"><stop offset="0" stop-color="#1b3a50"/><stop offset="1" stop-color="#0b1923"/></radialGradient>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#ffffff" opacity=".07"/></pattern>
+  </defs>
+  <rect width="800" height="600" fill="url(#g)"/>
+  <rect width="800" height="600" fill="url(#dots)"/>
+  <g transform="translate(500 300)" fill="none" stroke-linecap="round">
+    <circle r="250" stroke="#5b7fd1" stroke-width="2" stroke-dasharray="520 90 260 70 400 230" opacity=".9"/>
+    <circle r="170" stroke="#2f9b7c" stroke-width="2.4" stroke-dasharray="330 60 250 70 360"/>
+    <circle r="95" stroke="#e0a83e" stroke-width="2.6" stroke-dasharray="200 40 230 60"/>
+    <circle r="250" stroke="#5b7fd1" stroke-width="1" opacity=".18"/>
+    <circle r="170" stroke="#2f9b7c" stroke-width="1" opacity=".18"/>
+    <circle r="24" fill="#e0a83e" stroke="none"/>
+    <circle cx="95" cy="0" r="9" fill="#e0a83e" stroke="#0b1923" stroke-width="4"/>
+    <circle cx="-120" cy="-120" r="11" fill="#2f9b7c" stroke="#0b1923" stroke-width="4"/>
+    <circle cx="177" cy="177" r="13" fill="#5b7fd1" stroke="#0b1923" stroke-width="4"/>
+  </g>
+  <g font-family="Georgia, serif" fill="#fffdf9">
+    <text x="56" y="420" font-size="40">Transform People.</text>
+    <text x="56" y="470" font-size="40">Transform Institutions.</text>
+    <text x="56" y="520" font-size="40" font-style="italic" fill="#e0a83e">Transform Nations.</text>
+  </g>
+  <text x="58" y="80" font-family="Arial, sans-serif" font-size="15" font-weight="700" letter-spacing="4" fill="#e0a83e">TRINOVA INSTITUTE</text>
+</svg>

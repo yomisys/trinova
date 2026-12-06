@@ -56,7 +56,7 @@ PROGRAMMES = [
         ],
         "modules": ["Visionary Leadership", "Culture Architecture", "Influence & Power", "Crisis & Resilience",
                     "Wealth & Stewardship", "Mind Management", "Success Momentum and Mastery"],
-        "special": "Exclusive session and impartation with the President",
+        "special": "Includes The Legacy Masterclass: a private session with TriNova's President on vision, influence and legacy",
     },
     {
         "slug": "enterprise-transformation", "tier": "Tier Four", "sort": 4, "sphere": "institutions",
@@ -73,7 +73,7 @@ PROGRAMMES = [
         ],
         "modules": ["Culture Audit", "Leadership Alignment", "Cascade Training", "Systems Integration",
                     "Measurement & Accountability", "Mind Management", "Success Momentum and Mastery"],
-        "special": "Exclusive session and impartation with the President",
+        "special": "Includes The Legacy Masterclass: a private session with TriNova's President on vision, influence and legacy",
     },
     {
         "slug": "complete-transformation-journey", "tier": "Full Programme", "sort": 5, "sphere": "nations",
@@ -90,7 +90,7 @@ PROGRAMMES = [
         ],
         "modules": ["Week 1 · Introduction to Transformation", "Week 2 · Leadership Pipeline",
                     "Week 3 · Executive Transformation", "Week 4 · Enterprise-Wide Transformation"],
-        "special": "Includes the exclusive executive session with the President",
+        "special": "Includes The Legacy Masterclass with TriNova's President",
     },
 ]
 

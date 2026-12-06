@@ -82,7 +82,7 @@ with sync_playwright() as p:
     # admin
     if ADMIN_PW:
         page.goto(BASE + "/admin")
-        page.fill("#a-email", "admin@trinova.local")
+        page.fill("#a-email", os.environ.get("ADMIN_EMAIL", "admin@trinova.local"))
         page.fill("#a-pw", ADMIN_PW)
         page.click("#admin-login button")
         page.wait_for_selector("#app:not([hidden]) .stat")

@@ -178,7 +178,7 @@
     if (!TN.validate(this)) return;
     var company = {};
     Object.keys(FIELDS).forEach(function (k) { company[FIELDS[k]] = $(k).value.trim(); });
-    TN.api("/api/me", { method: "PUT", body: { company: company, name: $("p-name").value.trim(), phone: $("p-phone").value.trim(), job_title: $("p-title").value.trim() } })
+    TN.api("/api/me", { method: "PUT", body: { company: company, name: $("p-name").value.trim(), phone: $("p-phone").value.trim(), job_title: $("p-title").value.trim(), kingschat: $("p-kc").value.trim() } })
       .then(function () { TN.setStatus($("profile-status"), "Saved.", "ok"); $("org-name").textContent = company.name; })
       .catch(function (x) { TN.setStatus($("profile-status"), x.message, "bad"); });
   });
@@ -196,7 +196,7 @@
     $("org-name").textContent = m.company.name;
     $("hello").textContent = "Welcome, " + m.user.name.split(" ")[0];
     Object.keys(FIELDS).forEach(function (k) { $(k).value = m.company[FIELDS[k]] || ""; });
-    $("p-name").value = m.user.name; $("p-title").value = m.user.job_title; $("p-email").value = m.user.email; $("p-phone").value = m.user.phone;
+    $("p-name").value = m.user.name; $("p-title").value = m.user.job_title; $("p-email").value = m.user.email; $("p-phone").value = m.user.phone; $("p-kc").value = m.user.kingschat || "";
     load().catch(function (x) { $("regs").innerHTML = '<p class="alert bad">' + TN.esc(x.message) + "</p>"; });
   });
 })();

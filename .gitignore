@@ -8,3 +8,4 @@ tests/shots/
 .env
 .pytest_cache/
 server.log
+*.docx

@@ -122,3 +122,26 @@ def test_enquiry_and_honeypot():
         c.post("/api/auth/login", json={"email": "admin@test.local", "password": "adminpass123"})
         names = [e["name"] for e in c.get("/api/admin/enquiries").json()]
         assert "Tolu" in names and "Bot" not in names
+
+
+def test_new_pages_proposals_and_kingschat():
+    with client() as c:
+        for p in ["/who-we-serve", "/engagements"]:
+            r = c.get(p)
+            assert r.status_code == 200 and "TriNova" in r.text, p
+        prop = {"kind": "proposal", "name": "Tunde Ade", "organization": "Ministry of Works", "email": "tunde@gov.ng",
+                "country": "Nigeria", "sector": "Government and the public sector", "org_size": "1,000–4,999",
+                "timeline": "3–6 months", "interest": "Sector-wide transformation", "message": "Reform programme",
+                "kingschat": "@tunde"}
+        assert c.post("/api/enquiries", json=prop).status_code == 200
+        assert c.post("/api/enquiries", json=dict(prop, kind="spam")).status_code == 422
+        body = {"company": {"name": "KC Org", "country": "Ghana"},
+                "contact": {"name": "Kofi Mensah", "email": "kofi@kc.org", "phone": "0200", "password": "secret123", "kingschat": "@kofi"}}
+        assert c.post("/api/auth/signup", json=body).status_code == 200
+        assert c.get("/api/me").json()["user"]["kingschat"] == "@kofi"
+        c.post("/api/auth/logout")
+        assert c.post("/api/auth/login", json={"email": "admin@test.local", "password": "adminpass123"}).status_code == 200
+        enq = [q for q in c.get("/api/admin/enquiries").json() if q["email"] == "tunde@gov.ng"][0]
+        assert enq["kind"] == "proposal" and enq["kingschat"] == "@tunde" and enq["sector"].startswith("Government")
+        co = [x for x in c.get("/api/admin/companies").json() if x["name"] == "KC Org"][0]
+        assert co["contact_kingschat"] == "@kofi"

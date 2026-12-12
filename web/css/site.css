@@ -83,7 +83,7 @@ svg.i { width: 1.1em; height: 1.1em; flex: none; }
 .nav-toggle[aria-expanded="true"] span { background: transparent; }
 .nav-toggle[aria-expanded="true"] span::before { top: 0; transform: rotate(45deg); }
 .nav-toggle[aria-expanded="true"] span::after { top: 0; transform: rotate(-45deg); }
-@media (max-width: 920px) {
+@media (max-width: 1100px) {
   .nav-toggle { display: block; }
   .nav-links { position: absolute; left: 0; right: 0; top: 74px; flex-direction: column; align-items: stretch; background: var(--ink); padding: 12px 16px 20px; border-bottom: 1px solid var(--line-dark); display: none; }
   .nav-links.open { display: flex; }
@@ -431,3 +431,35 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--g
 .js .reveal.in { opacity: 1; transform: none; }
 .skeleton { background: linear-gradient(90deg, #ece6d8 25%, #f4efe4 50%, #ece6d8 75%); background-size: 200% 100%; animation: sh 1.2s infinite; border-radius: var(--radius); min-height: 220px; }
 @keyframes sh { to { background-position: -200% 0; } }
+
+/* ---------- journey staircase (about) ---------- */
+.journey { display: grid; grid-template-columns: repeat(4, 1fr) 1.1fr; gap: 14px; align-items: end; list-style: none; padding: 0; margin: 0; }
+.journey li { border-radius: var(--radius); padding: 22px 20px; background: var(--white); border: 1px solid var(--line); border-top: 5px solid var(--c, var(--people)); }
+.journey li:nth-child(1) { min-height: 210px; }
+.journey li:nth-child(2) { min-height: 250px; }
+.journey li:nth-child(3) { min-height: 290px; }
+.journey li:nth-child(4) { min-height: 330px; }
+.journey li.goal { min-height: 370px; background: var(--ink); color: var(--white); border-color: var(--ink); border-top-color: var(--nations); }
+.journey .stage { font-size: .74rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.journey li.goal .stage, .journey li.goal p { color: #b9c6cf; }
+.journey h3 { font-size: 1.35rem; margin: 10px 0 8px; }
+.journey p { font-size: .93rem; color: var(--muted); margin: 0 0 10px; }
+.journey a { font-size: .88rem; font-weight: 700; }
+.journey li.goal a { color: var(--gold); }
+@media (max-width: 980px) { .journey { grid-template-columns: 1fr 1fr; } .journey li, .journey li.goal { min-height: 0 !important; } .journey li.goal { grid-column: 1 / -1; } }
+@media (max-width: 560px) { .journey { grid-template-columns: 1fr; } }
+.philosophy { font-family: var(--display); font-size: clamp(1.8rem, 3.6vw, 2.9rem); line-height: 1.15; font-weight: 500; margin: 0 0 18px; max-width: 22ch; }
+.philosophy em { color: var(--gold-deep, #b9831f); }
+
+/* ---------- sectors + engagements ---------- */
+.sector-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 22px; }
+.sector { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; display: flex; flex-direction: column; }
+.sector h3 { font-size: 1.35rem; margin-bottom: 10px; }
+.sector .lbl { font-size: .72rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 14px 0 4px; }
+.sector p { margin: 0; color: var(--text); font-size: .96rem; }
+.sector .acts { margin-top: auto; padding-top: 18px; display: flex; gap: 10px; flex-wrap: wrap; }
+.offer-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px; }
+.offer { border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; background: var(--paper, #f7f3ea); }
+.offer h3 { font-size: 1.2rem; margin-bottom: 8px; }
+.offer p { margin: 0; font-size: .95rem; color: var(--muted); }
+.offer .tag { display: inline-block; font-size: .7rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--gold-deep); margin-bottom: 10px; }

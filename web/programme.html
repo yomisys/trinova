@@ -61,7 +61,7 @@
         (p.max_participants ? "<div><dt>Cohort size</dt><dd>Up to " + p.max_participants + " participants</dd></div>" : "") +
         "</dl>" +
         '<a class="btn btn-gold" href="/register?programme=' + p.slug + '">Register your organisation ' + TN.icon("arrow") + "</a>" +
-        '<a class="btn btn-outline" href="/contact?interest=' + encodeURIComponent(p.name) + '">Ask about in-house delivery</a>';
+        '<a class="btn btn-outline" href="/engagements?programme=' + encodeURIComponent(p.name) + '#proposal">Request a proposal</a>';
     }).catch(function (e) {
       document.getElementById("content").innerHTML = '<div class="alert bad">' + TN.esc(e.message) + ' <a href="/programmes">See all programmes</a></div>';
       document.getElementById("aside").hidden = true;

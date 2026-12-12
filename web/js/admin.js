@@ -88,7 +88,7 @@
         "<dt>Programme</dt><dd>" + esc(r.programme_name) + "</dd>" +
         "<dt>Schedule</dt><dd>" + sched(r) + "</dd>" +
         "<dt>Seats</dt><dd>" + r.participants_count + " (" + r.participants.length + " named)</dd>" +
-        "<dt>Contact</dt><dd>" + esc(r.contact_name) + '<br><a href="mailto:' + esc(r.contact_email) + '">' + esc(r.contact_email) + "</a><br>" + esc(r.contact_phone || "") + "</dd>" +
+        "<dt>Contact</dt><dd>" + esc(r.contact_name) + '<br><a href="mailto:' + esc(r.contact_email) + '">' + esc(r.contact_email) + "</a><br>" + esc(r.contact_phone || "") + (r.contact_kingschat ? "<br>KingsChat " + esc(r.contact_kingschat) : "") + "</dd>" +
         "<dt>Organisation</dt><dd>" + esc([co.industry, co.size && co.size + " staff", co.city, co.country].filter(Boolean).join(" · ")) + (co.website ? "<br>" + esc(co.website) : "") + "</dd>" +
         "<dt>Submitted</dt><dd>" + ts(r.created_at) + "</dd>" +
         (r.objectives ? "<dt>Goals</dt><dd>" + esc(r.objectives) + "</dd>" : "") +
@@ -126,7 +126,7 @@
       $("co-table").innerHTML = "<thead><tr><th>Organisation</th><th>Contact</th><th>Location</th><th>Registrations</th><th>Joined</th><th></th></tr></thead><tbody>" +
         (l.length ? l.map(function (c) {
           return "<tr><td><strong>" + esc(c.name) + '</strong><div class="muted">' + esc([c.industry, c.size].filter(Boolean).join(" · ")) + "</div></td>" +
-            "<td>" + esc(c.contact_name || "") + '<div class="muted"><a href="mailto:' + esc(c.contact_email || "") + '">' + esc(c.contact_email || "") + "</a> " + esc(c.contact_phone || "") + "</div></td>" +
+            "<td>" + esc(c.contact_name || "") + '<div class="muted"><a href="mailto:' + esc(c.contact_email || "") + '">' + esc(c.contact_email || "") + "</a> " + esc(c.contact_phone || "") + (c.contact_kingschat ? " · KingsChat " + esc(c.contact_kingschat) : "") + "</div></td>" +
             "<td>" + esc([c.city, c.country].filter(Boolean).join(", ")) + "</td><td>" + c.regs + "</td><td>" + ts(c.created_at) + "</td>" +
             '<td><button class="btn btn-outline btn-sm" type="button" data-reset="' + c.id + '" data-name="' + esc(c.name) + '">Reset password</button></td></tr>';
         }).join("") : '<tr><td colspan="6" class="muted" style="text-align:center;padding:40px">No organisations yet.</td></tr>') + "</tbody>";
@@ -191,16 +191,21 @@
   });
 
   /* ---------- enquiries ---------- */
+  function extra(q) {
+    return [q.country, q.sector, q.org_size && q.org_size + " people", q.timeline && "Start: " + q.timeline].filter(Boolean).join(" · ");
+  }
   function loadEnquiries() {
     return TN.api("/api/admin/enquiries").then(function (l) {
-      $("enq-table").innerHTML = "<thead><tr><th>Received</th><th>From</th><th>Interest</th><th>Message</th><th></th></tr></thead><tbody>" +
+      $("enq-table").innerHTML = "<thead><tr><th>Received</th><th>Type</th><th>From</th><th>Interest</th><th>Message</th><th></th></tr></thead><tbody>" +
         (l.length ? l.map(function (q) {
           return '<tr style="' + (q.handled ? "opacity:.55" : "") + '"><td>' + ts(q.created_at) + "</td>" +
+            '<td><span class="status ' + (q.kind === "proposal" ? "confirmed" : "submitted") + '">' + (q.kind === "proposal" ? "Proposal" : "Enquiry") + "</span></td>" +
             "<td><strong>" + esc(q.name) + "</strong>" + (q.organization ? '<div class="muted">' + esc(q.organization) + "</div>" : "") +
-            '<div class="muted"><a href="mailto:' + esc(q.email) + '">' + esc(q.email) + "</a> " + esc(q.phone) + "</div></td>" +
+            '<div class="muted"><a href="mailto:' + esc(q.email) + '">' + esc(q.email) + "</a> " + esc(q.phone) + (q.kingschat ? " · KingsChat " + esc(q.kingschat) : "") + "</div>" +
+            (extra(q) ? '<div class="muted">' + esc(extra(q)) + "</div>" : "") + "</td>" +
             "<td>" + esc(q.interest) + '</td><td style="max-width:380px;white-space:pre-wrap">' + esc(q.message) + "</td>" +
             '<td><button class="btn btn-outline btn-sm" type="button" data-enq="' + q.id + '">' + (q.handled ? "Reopen" : "Mark handled") + "</button></td></tr>";
-        }).join("") : '<tr><td colspan="5" class="muted" style="text-align:center;padding:40px">No enquiries yet.</td></tr>') + "</tbody>";
+        }).join("") : '<tr><td colspan="6" class="muted" style="text-align:center;padding:40px">No enquiries yet.</td></tr>') + "</tbody>";
     });
   }
   $("enq-table").addEventListener("click", function (e) {

@@ -107,7 +107,7 @@
     var rows = [];
     if (!signedIn) {
       rows.push(["Organisation", val("c-name") + (val("c-city") ? ", " + val("c-city") : "") + (val("c-country") ? ", " + val("c-country") : "")]);
-      rows.push(["Main contact", val("u-name") + " · " + val("u-email") + " · " + val("u-phone")]);
+      rows.push(["Main contact", [val("u-name"), val("u-email"), val("u-phone"), val("u-kc") && "KingsChat " + val("u-kc")].filter(Boolean).join(" · ")]);
     }
     rows.push(["Programme", p.name]);
     rows.push(["Date", c ? c.title + ", " + TN.fmtRange(c.start_date, c.end_date) + " (" + c.mode + (c.location ? ", " + c.location : "") + ")"
@@ -136,7 +136,7 @@
       ? TN.api("/api/registrations", { method: "POST", body: payload() })
       : TN.api("/api/auth/signup", { method: "POST", body: {
           company: { name: val("c-name"), industry: val("c-industry"), size: val("c-size"), country: val("c-country"), city: val("c-city"), address: val("c-address"), website: val("c-website") },
-          contact: { name: val("u-name"), email: val("u-email"), phone: val("u-phone"), job_title: val("u-title"), password: $("u-pw").value },
+          contact: { name: val("u-name"), email: val("u-email"), phone: val("u-phone"), job_title: val("u-title"), kingschat: val("u-kc"), password: $("u-pw").value },
           registration: payload()
         } }).then(function (r) { return r.registration; });
     req.then(function (reg) {

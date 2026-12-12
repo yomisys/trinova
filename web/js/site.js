@@ -113,7 +113,7 @@
     el.outerHTML = '<header class="site-header"><nav class="nav wrap" aria-label="Main">' + brand() +
       '<button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Menu"><span></span></button>' +
       '<ul class="nav-links" id="nav-links">' +
-      link("/programmes", "Programmes") + link("/about", "About") + link("/insights/human-capital", "Insights") + link("/contact", "Contact") +
+      link("/programmes", "Programmes") + link("/who-we-serve", "Who we serve") + link("/engagements", "Engagements") + link("/about", "About") + link("/contact", "Contact") +
       '<li data-auth><a href="/login">Sign in</a></li>' +
       '<li><a class="btn btn-gold" href="/register">Register your organisation</a></li>' +
       "</ul></nav></header>";
@@ -146,9 +146,9 @@
       '<li><a href="/programmes/complete-transformation-journey">Complete Journey</a></li></ul></div>' +
       "<div><h4>Organisations</h4><ul>" +
       '<li><a href="/register">Register your organisation</a></li><li><a href="/login">Sign in</a></li>' +
-      '<li><a href="/portal">Organisation portal</a></li><li><a href="/contact">Request in-house delivery</a></li></ul></div>' +
+      '<li><a href="/portal">Organisation portal</a></li><li><a href="/engagements#proposal">Request a proposal</a></li></ul></div>' +
       "<div><h4>Institute</h4><ul>" +
-      '<li><a href="/about">About TriNova</a></li><li><a href="/insights/human-capital">Insights</a></li><li><a href="/contact">Contact</a></li></ul></div>' +
+      '<li><a href="/about">About TriNova</a></li><li><a href="/who-we-serve">Who we serve</a></li><li><a href="/engagements">Engagements, research and consulting</a></li><li><a href="/insights/human-capital">Insights</a></li><li><a href="/contact">Contact</a></li></ul></div>' +
       '</div><div class="footer-bottom"><span>&copy; ' + new Date().getFullYear() + " TriNova Institute &middot; <a href=\"https://www.trinovainstitute.com\" style=\"text-decoration:none\">www.trinovainstitute.com</a></span>" +
       '<span class="motto">Transform People. Transform Institutions. Transform Nations.</span></div></div></footer>';
   }

@@ -183,6 +183,7 @@ class ContactIn(BaseModel):
     email: str = Field(max_length=160)
     phone: str = Field("", max_length=40)
     job_title: str = Field("", max_length=100)
+    kingschat: str = Field("", max_length=60)
     password: str = Field(min_length=8, max_length=200)
 
     @field_validator("email")
@@ -229,6 +230,7 @@ class ProfileIn(BaseModel):
     name: str = Field(min_length=2, max_length=120)
     phone: str = Field("", max_length=40)
     job_title: str = Field("", max_length=100)
+    kingschat: str = Field("", max_length=60)
 
 
 class PasswordIn(BaseModel):
@@ -243,6 +245,12 @@ class EnquiryIn(BaseModel):
     phone: str = Field("", max_length=40)
     interest: str = Field("", max_length=120)
     message: str = Field("", max_length=4000)
+    kind: str = Field("enquiry", pattern="^(enquiry|proposal)$")
+    kingschat: str = Field("", max_length=60)
+    country: str = Field("", max_length=80)
+    sector: str = Field("", max_length=80)
+    org_size: str = Field("", max_length=40)
+    timeline: str = Field("", max_length=60)
     website: str = ""  # honeypot
 
     @field_validator("email")
@@ -335,14 +343,20 @@ def enquiry(body: EnquiryIn, request: Request, con=Depends(get_db)):
     rate_limit(request, "enquiry", limit=10)
     if body.website:  # bot filled the hidden field
         return {"ok": True}
-    con.execute("""INSERT INTO enquiries(name,organization,email,phone,interest,message,created_at)
-                   VALUES(?,?,?,?,?,?,?)""",
+    con.execute("""INSERT INTO enquiries(name,organization,email,phone,interest,message,kind,kingschat,
+                                         country,sector,org_size,timeline,created_at)
+                   VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)""",
                 (clean(body.name), clean(body.organization), body.email, clean(body.phone),
-                 clean(body.interest), clean(body.message, 4000), db.now()))
+                 clean(body.interest), clean(body.message, 4000), body.kind, clean(body.kingschat),
+                 clean(body.country), clean(body.sector), clean(body.org_size), clean(body.timeline), db.now()))
     con.commit()
-    mailer.send(mailer.admin_address(), "New enquiry from %s" % body.name,
-                "%s (%s)\n%s %s\nInterest: %s\n\n%s" % (body.name, body.organization, body.email, body.phone,
-                                                        body.interest, body.message))
+    label = "proposal request" if body.kind == "proposal" else "enquiry"
+    details = "\n".join("%s: %s" % (k, v) for k, v in (
+        ("KingsChat", body.kingschat), ("Country", body.country), ("Sector", body.sector),
+        ("People involved", body.org_size), ("Start", body.timeline)) if v)
+    mailer.send(mailer.admin_address(), "New %s from %s" % (label, body.name),
+                "%s (%s)\n%s %s\nInterest: %s\n%s\n\n%s" % (body.name, body.organization, body.email, body.phone,
+                                                            body.interest, details, body.message))
     return {"ok": True}
 
 
@@ -362,10 +376,10 @@ def signup(body: SignupIn, request: Request, response: Response, con=Depends(get
                        clean(c.address), clean(c.website), db.now()))
     company_id = cur.lastrowid
     h, s = hash_pw(body.contact.password)
-    cur = con.execute("""INSERT INTO users(company_id,email,name,phone,job_title,pw_hash,salt,role,created_at)
-                         VALUES(?,?,?,?,?,?,?, 'company', ?)""",
+    cur = con.execute("""INSERT INTO users(company_id,email,name,phone,job_title,kingschat,pw_hash,salt,role,created_at)
+                         VALUES(?,?,?,?,?,?,?,?, 'company', ?)""",
                       (company_id, body.contact.email, clean(body.contact.name), clean(body.contact.phone),
-                       clean(body.contact.job_title), h, s, db.now()))
+                       clean(body.contact.job_title), clean(body.contact.kingschat), h, s, db.now()))
     user_id = cur.lastrowid
     reg = None
     if body.registration:
@@ -403,7 +417,7 @@ def logout(request: Request, response: Response, con=Depends(get_db)):
 def me(user=Depends(current_user), con=Depends(get_db)):
     if not user:
         return {"user": None}
-    u = {k: user[k] for k in ("id", "email", "name", "phone", "job_title", "role")}
+    u = {k: user[k] for k in ("id", "email", "name", "phone", "job_title", "kingschat", "role")}
     comp = None
     if user["company_id"]:
         comp = dict(con.execute("SELECT * FROM companies WHERE id=?", (user["company_id"],)).fetchone())
@@ -416,8 +430,8 @@ def update_me(body: ProfileIn, user=Depends(need_company), con=Depends(get_db)):
     con.execute("""UPDATE companies SET name=?,industry=?,size=?,country=?,city=?,address=?,website=? WHERE id=?""",
                 (clean(c.name), clean(c.industry), clean(c.size), clean(c.country), clean(c.city),
                  clean(c.address), clean(c.website), user["company_id"]))
-    con.execute("UPDATE users SET name=?,phone=?,job_title=? WHERE id=?",
-                (clean(body.name), clean(body.phone), clean(body.job_title), user["id"]))
+    con.execute("UPDATE users SET name=?,phone=?,job_title=?,kingschat=? WHERE id=?",
+                (clean(body.name), clean(body.phone), clean(body.job_title), clean(body.kingschat), user["id"]))
     con.commit()
     return {"ok": True}
 
@@ -561,7 +575,7 @@ def admin_stats(user=Depends(need_admin), con=Depends(get_db)):
 
 
 def admin_reg_rows(con, status=None, programme=None, q=None):
-    sql = """SELECT r.*, co.name company_name, u.name contact_name, u.email contact_email, u.phone contact_phone
+    sql = """SELECT r.*, co.name company_name, u.name contact_name, u.email contact_email, u.phone contact_phone, u.kingschat contact_kingschat
              FROM registrations r JOIN companies co ON co.id=r.company_id LEFT JOIN users u ON u.id=r.user_id WHERE 1=1"""
     args = []
     if status:
@@ -636,7 +650,8 @@ def admin_companies(user=Depends(need_admin), con=Depends(get_db)):
     rows = con.execute("""SELECT co.*, (SELECT COUNT(*) FROM registrations r WHERE r.company_id=co.id) regs,
                             (SELECT email FROM users u WHERE u.company_id=co.id ORDER BY id LIMIT 1) contact_email,
                             (SELECT name FROM users u WHERE u.company_id=co.id ORDER BY id LIMIT 1) contact_name,
-                            (SELECT phone FROM users u WHERE u.company_id=co.id ORDER BY id LIMIT 1) contact_phone
+                            (SELECT phone FROM users u WHERE u.company_id=co.id ORDER BY id LIMIT 1) contact_phone,
+                            (SELECT kingschat FROM users u WHERE u.company_id=co.id ORDER BY id LIMIT 1) contact_kingschat
                           FROM companies co ORDER BY co.created_at DESC""")
     return [dict(r) for r in rows]
 
@@ -788,6 +803,7 @@ def programme_page(slug: str, con=Depends(get_db)):
 
 for _route, _file in (("/about", "about.html"), ("/register", "register.html"), ("/login", "login.html"),
                       ("/portal", "portal.html"), ("/admin", "admin.html"), ("/contact", "contact.html"),
+                      ("/who-we-serve", "who-we-serve.html"), ("/engagements", "engagements.html"),
                       ("/insights/human-capital", "insights/human-capital.html")):
     app.add_api_route(_route, (lambda f: (lambda: page(f)))(_file), include_in_schema=False, methods=["GET"])
 

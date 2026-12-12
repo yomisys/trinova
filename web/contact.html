@@ -33,12 +33,14 @@
             <div class="field"><label for="q-org">Organisation</label><input id="q-org" autocomplete="organization"></div>
             <div class="field"><label for="q-email">Email <span class="req">*</span></label><input id="q-email" type="email" autocomplete="email" required><span class="err">Enter a valid email address.</span></div>
             <div class="field"><label for="q-phone">Phone</label><input id="q-phone" type="tel" autocomplete="tel"></div>
+            <div class="field"><label for="q-kc">KingsChat username</label><input id="q-kc" maxlength="60" placeholder="@username"></div>
+            <div class="field"><label for="q-country">Country</label><input id="q-country" autocomplete="country-name"></div>
             <div class="field full"><label for="q-interest">I am interested in</label>
               <select id="q-interest">
                 <option value="">Select a topic</option>
                 <option>Introduction to Transformation</option><option>Leadership Pipeline</option><option>Executive Transformation</option>
                 <option>Enterprise-Wide Transformation</option><option>The Complete Transformation Journey</option>
-                <option>In-house delivery</option><option>Public sector partnership</option><option>Password reset</option><option>Something else</option>
+                <option>In-house delivery</option><option>Custom engagement</option><option>Research and consulting</option><option>Public sector partnership</option><option>Partnership</option><option>Password reset</option><option>Something else</option>
               </select></div>
             <div class="field full"><label for="q-msg">Message <span class="req">*</span></label><textarea id="q-msg" required minlength="5" placeholder="Your goals, team size, preferred dates and format"></textarea><span class="err">Tell us a little about what you need.</span></div>
             <div class="hp" aria-hidden="true"><label for="q-web">Website</label><input id="q-web" tabindex="-1" autocomplete="off"></div>
@@ -50,6 +52,9 @@
           <h3>Ready to book?</h3>
           <p class="muted">Organisations can register online and book seats directly. No enquiry needed.</p>
           <a class="btn btn-dark" href="/register">Register your organisation</a>
+          <h3 style="margin-top:28px">Need something tailored?</h3>
+          <p class="muted">For institution-wide programmes, assessments, research or consulting, request a written proposal.</p>
+          <a class="btn btn-outline" href="/engagements#proposal">Request a proposal</a>
           <hr style="border:0;border-top:1px solid var(--line);margin:24px 0">
           <dl>
             <div><dt>Delivery</dt><dd>In-person retreats, workshops, virtual and hybrid programmes</dd></div>
@@ -77,6 +82,8 @@
         document.getElementById("q-email").value = m.user.email;
         document.getElementById("q-phone").value = m.user.phone;
         document.getElementById("q-org").value = m.company.name;
+        document.getElementById("q-kc").value = m.user.kingschat || "";
+        document.getElementById("q-country").value = m.company.country || "";
       }
     });
     f.addEventListener("submit", function (e) {
@@ -86,7 +93,7 @@
       b.disabled = true;
       TN.api("/api/enquiries", { method: "POST", body: {
         name: f.querySelector("#q-name").value, organization: f.querySelector("#q-org").value, email: f.querySelector("#q-email").value,
-        phone: f.querySelector("#q-phone").value, interest: f.querySelector("#q-interest").value, message: f.querySelector("#q-msg").value,
+        phone: f.querySelector("#q-phone").value, interest: f.querySelector("#q-interest").value, message: f.querySelector("#q-msg").value, kingschat: f.querySelector("#q-kc").value, country: f.querySelector("#q-country").value,
         website: f.querySelector("#q-web").value } }).then(function () {
         f.reset();
         TN.setStatus(st, "Thank you. Your enquiry has been sent and we will reply within two working days.", "ok");

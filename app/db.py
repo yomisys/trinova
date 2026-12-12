@@ -60,9 +60,29 @@ def connect():
     return con
 
 
+# Columns added after first release; ALTER TABLE keeps existing databases working.
+MIGRATIONS = [
+    ("users", "kingschat", "TEXT NOT NULL DEFAULT ''"),
+    ("enquiries", "kind", "TEXT NOT NULL DEFAULT 'enquiry'"),
+    ("enquiries", "kingschat", "TEXT NOT NULL DEFAULT ''"),
+    ("enquiries", "country", "TEXT NOT NULL DEFAULT ''"),
+    ("enquiries", "sector", "TEXT NOT NULL DEFAULT ''"),
+    ("enquiries", "org_size", "TEXT NOT NULL DEFAULT ''"),
+    ("enquiries", "timeline", "TEXT NOT NULL DEFAULT ''"),
+]
+
+
+def migrate(con):
+    for table, col, decl in MIGRATIONS:
+        cols = [r[1] for r in con.execute("PRAGMA table_info(%s)" % table)]
+        if col not in cols:
+            con.execute("ALTER TABLE %s ADD COLUMN %s %s" % (table, col, decl))
+
+
 def init():
     con = connect()
     con.executescript(SCHEMA)
+    migrate(con)
     from .seed import seed
     seed(con)
     con.commit()

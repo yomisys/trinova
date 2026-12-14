@@ -100,7 +100,7 @@
       seatsBadge(c) + "</div>" + act + "</div>";
   }
 
-  var SPHERE = { people: "Transform People", institutions: "Transform Institutions", nations: "Transform Nations" };
+  var SPHERE = { people: "Transform the People", institutions: "Transform the Institution", nations: "Transform the Nation" };
 
   function header() {
     var el = document.querySelector("[data-header]");
@@ -137,7 +137,7 @@
     var el = document.querySelector("[data-footer]");
     if (!el) return;
     el.outerHTML = '<footer class="site-footer"><div class="wrap"><div class="footer-top"><div>' + brand() +
-      "<p>We develop people, strengthen institutions and build the transformative capacity that drives excellence, sustainable growth and national influence.</p></div>" +
+      "<p>A transformational development institute enabling individuals, teams and organisations to achieve exceptional performance through deep, sustainable transformation.</p></div>" +
       "<div><h4>Programmes</h4><ul>" +
       '<li><a href="/programmes/introduction-to-transformation">Introduction to Transformation</a></li>' +
       '<li><a href="/programmes/leadership-pipeline">Leadership Pipeline</a></li>' +
@@ -149,8 +149,8 @@
       '<li><a href="/portal">Organisation portal</a></li><li><a href="/engagements#proposal">Request a proposal</a></li></ul></div>' +
       "<div><h4>Institute</h4><ul>" +
       '<li><a href="/about">About TriNova</a></li><li><a href="/who-we-serve">Who we serve</a></li><li><a href="/engagements">Engagements, research and consulting</a></li><li><a href="/insights/human-capital">Insights</a></li><li><a href="/contact">Contact</a></li></ul></div>' +
-      '</div><div class="footer-bottom"><span>&copy; ' + new Date().getFullYear() + " TriNova Institute &middot; <a href=\"https://www.trinovainstitute.com\" style=\"text-decoration:none\">www.trinovainstitute.com</a></span>" +
-      '<span class="motto">Transform People. Transform Institutions. Transform Nations.</span></div></div></footer>';
+      '</div><div class="footer-bottom"><span>&copy; ' + new Date().getFullYear() + " TriNova Institute Ltd &middot; <a href=\"https://www.trinovainstitute.com\" style=\"text-decoration:none\">www.trinovainstitute.com</a></span>" +
+      '<span class="motto">Transform the People. Transform the Institution. Transform the Nation.</span></div></div></footer>';
   }
 
   function reveal() {

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Request the brochure | TriNova Institute</title>
+  <meta name="description" content="Request the TriNova Institute brochure: full programme details, modules, formats and outcomes.">
+  <meta name="theme-color" content="#0b1923">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div data-header></div>
+  <main id="main">
+    <section class="page-hero">
+      <div class="wrap">
+        <p class="crumbs"><a href="/">Home</a> / Brochure</p>
+        <p class="eyebrow">The TriNova brochure</p>
+        <h1>The full picture, <em style="color:var(--gold)">in one document.</em></h1>
+        <p class="lede">Programme modules, outcomes, formats and how we work with organisations. Tell us where to send it.</p>
+      </div>
+    </section>
+    <section class="section">
+      <div class="wrap detail-grid">
+        <form class="card" id="b-form" novalidate>
+          <h2 style="font-size:1.6rem">Request the brochure</h2>
+          <div class="form-grid">
+            <div class="field"><label for="b-name">Full name <span class="req">*</span></label><input id="b-name" autocomplete="name" required minlength="2"><span class="err">Enter your name.</span></div>
+            <div class="field"><label for="b-org">Organisation <span class="req">*</span></label><input id="b-org" autocomplete="organization" required minlength="2"><span class="err">Enter your organisation.</span></div>
+            <div class="field"><label for="b-email">Work email <span class="req">*</span></label><input id="b-email" type="email" autocomplete="email" required><span class="err">Enter a valid email address.</span></div>
+            <div class="field"><label for="b-phone">Phone</label><input id="b-phone" type="tel" autocomplete="tel"></div>
+            <div class="field"><label for="b-kc">KingsChat username</label><input id="b-kc" maxlength="60" placeholder="@username"></div>
+            <div class="field"><label for="b-country">Country</label><input id="b-country" autocomplete="country-name"></div>
+            <div class="field full"><label for="b-interest">Programme of most interest</label>
+              <select id="b-interest"><option value="">All programmes</option>
+                <option>Introduction to Transformation</option><option>Leadership Pipeline</option><option>Executive Transformation</option>
+                <option>Enterprise-Wide Transformation</option><option>The Complete Transformation Journey</option><option>Custom engagement</option>
+              </select></div>
+            <div class="hp" aria-hidden="true"><label for="b-web">Website</label><input id="b-web" tabindex="-1" autocomplete="off"></div>
+          </div>
+          <div class="row-actions"><button class="btn btn-gold" type="submit">Send me the brochure <span data-icon="arrow"></span></button></div>
+          <p class="form-status" id="b-status" role="status" aria-live="polite"></p>
+          <p id="b-done" hidden><a class="btn btn-dark" id="b-link" href="#" target="_blank" rel="noopener">Download the brochure <span data-icon="arrow"></span></a></p>
+        </form>
+        <aside class="detail-aside" style="box-shadow:none">
+          <h3>Ready to talk?</h3>
+          <p class="muted">For in-house or institution-wide programmes, request a written proposal.</p>
+          <a class="btn btn-outline" href="/engagements#proposal">Request a proposal</a>
+          <h3 style="margin-top:28px">Ready to book?</h3>
+          <p class="muted">Organisations can register online and book seats directly.</p>
+          <a class="btn btn-dark" href="/register">Register your organisation</a>
+        </aside>
+      </div>
+    </section>
+  </main>
+  <div data-footer></div>
+  <script src="/js/site.js"></script>
+  <script>
+  (function () {
+    var TN = window.TN, f = document.getElementById("b-form"), st = document.getElementById("b-status");
+    function $(id) { return document.getElementById(id); }
+    var q = new URLSearchParams(location.search).get("programme");
+    if (q) { var s = $("b-interest"); if (![].some.call(s.options, function (o) { return o.value === q; })) s.add(new Option(q, q)); s.value = q; }
+    TN.me().then(function (m) {
+      if (m.user && m.user.role === "company") {
+        $("b-name").value = m.user.name; $("b-email").value = m.user.email; $("b-phone").value = m.user.phone || "";
+        $("b-kc").value = m.user.kingschat || ""; $("b-org").value = m.company.name; $("b-country").value = m.company.country || "";
+      }
+    });
+    f.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (!TN.validate(f)) return;
+      var b = f.querySelector("button[type=submit]");
+      b.disabled = true;
+      TN.api("/api/enquiries", { method: "POST", body: {
+        kind: "brochure", name: $("b-name").value, organization: $("b-org").value, email: $("b-email").value,
+        phone: $("b-phone").value, kingschat: $("b-kc").value, country: $("b-country").value,
+        interest: $("b-interest").value || "Brochure", message: "Brochure request", website: $("b-web").value } }).then(function (r) {
+        if (r.brochure_url) {
+          $("b-link").href = r.brochure_url; $("b-done").hidden = false;
+          TN.setStatus(st, "Thank you. Your brochure is ready to download.", "ok");
+        } else {
+          TN.setStatus(st, "Thank you. We will email the brochure to you shortly.", "ok");
+        }
+        f.reset();
+      }).catch(function (x) { TN.setStatus(st, x.message, "bad"); }).then(function () { b.disabled = false; });
+    });
+  })();
+  </script>
+</body>
+</html>

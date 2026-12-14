@@ -46,7 +46,7 @@
           </div>
           <div class="acts">
             <a class="btn btn-gold" href="/register">Register &amp; request dates</a>
-            <a class="btn btn-ghost" href="/contact">Ask a question</a>
+            <a class="btn btn-ghost" href="/brochure">Request the brochure</a>
           </div>
         </div>
       </div>
@@ -69,8 +69,7 @@
           '<div class="tier" style="display:flex;gap:12px;align-items:center;margin-bottom:12px"><span class="muted" style="font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:.76rem">' + TN.esc(p.tier) + '</span><span class="chip ' + p.sphere + '">' + TN.SPHERE[p.sphere] + "</span></div>" +
           '<h2 style="font-size:2rem">' + TN.esc(p.name) + "</h2>" +
           '<p class="lede" style="font-size:1.05rem">' + TN.esc(p.focus) + "</p>" +
-          '<p class="muted"><strong style="color:var(--text)">Modules:</strong> ' + p.modules.map(TN.esc).join(" &middot; ") + "</p>" +
-          '<div class="row-actions"><a class="btn btn-dark" href="/programmes/' + p.slug + '">Programme details ' + TN.icon("arrow") + '</a><a class="btn btn-outline" href="/register?programme=' + p.slug + '">Register</a></div>' +
+          '<div class="row-actions"><a class="btn btn-dark" href="/programmes/' + p.slug + '">Dates and registration ' + TN.icon("arrow") + '</a><a class="btn btn-outline" href="/brochure?programme=' + encodeURIComponent(p.name) + '">Brochure</a></div>' +
           "</div>" +
           '<div><p class="label" style="margin-bottom:10px">Next dates</p>' + cohorts + "</div>" +
           "</div></article>";

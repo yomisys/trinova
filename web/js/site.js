@@ -146,7 +146,7 @@
       '<li><a href="/programmes/complete-transformation-journey">Complete Journey</a></li></ul></div>' +
       "<div><h4>Organisations</h4><ul>" +
       '<li><a href="/register">Register your organisation</a></li><li><a href="/login">Sign in</a></li>' +
-      '<li><a href="/portal">Organisation portal</a></li><li><a href="/engagements#proposal">Request a proposal</a></li></ul></div>' +
+      '<li><a href="/portal">Organisation portal</a></li><li><a href="/engagements#proposal">Request a proposal</a></li><li><a href="/brochure">Request the brochure</a></li></ul></div>' +
       "<div><h4>Institute</h4><ul>" +
       '<li><a href="/about">About TriNova</a></li><li><a href="/who-we-serve">Who we serve</a></li><li><a href="/engagements">Engagements, research and consulting</a></li><li><a href="/insights/human-capital">Insights</a></li><li><a href="/contact">Contact</a></li></ul></div>' +
       '</div><div class="footer-bottom"><span>&copy; ' + new Date().getFullYear() + " TriNova Institute Ltd &middot; <a href=\"https://www.trinovainstitute.com\" style=\"text-decoration:none\">www.trinovainstitute.com</a></span>" +

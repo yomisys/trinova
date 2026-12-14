@@ -145,3 +145,18 @@ def test_new_pages_proposals_and_kingschat():
         assert enq["kind"] == "proposal" and enq["kingschat"] == "@tunde" and enq["sector"].startswith("Government")
         co = [x for x in c.get("/api/admin/companies").json() if x["name"] == "KC Org"][0]
         assert co["contact_kingschat"] == "@kofi"
+
+
+def test_brochure_request_and_public_programmes_hide_detail(monkeypatch):
+    monkeypatch.setenv("TRINOVA_BROCHURE_URL", "https://example.org/trinova.pdf")
+    with client() as c:
+        assert c.get("/brochure").status_code == 200
+        r = c.post("/api/enquiries", json={"kind": "brochure", "name": "Ama Owusu", "organization": "Bank X",
+                                           "email": "ama@bankx.com", "message": "Brochure request"})
+        assert r.json()["brochure_url"] == "https://example.org/trinova.pdf"
+        progs = c.get("/api/programmes").json()
+        assert progs and all("modules" not in p and "outcomes" not in p and "special" not in p for p in progs)
+        one = c.get("/api/programmes/executive-transformation").json()
+        assert "modules" not in one and "special" not in one
+        assert c.post("/api/auth/login", json={"email": "admin@test.local", "password": "adminpass123"}).status_code == 200
+        assert [q for q in c.get("/api/admin/enquiries").json() if q["email"] == "ama@bankx.com"][0]["kind"] == "brochure"

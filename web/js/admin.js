@@ -199,7 +199,7 @@
       $("enq-table").innerHTML = "<thead><tr><th>Received</th><th>Type</th><th>From</th><th>Interest</th><th>Message</th><th></th></tr></thead><tbody>" +
         (l.length ? l.map(function (q) {
           return '<tr style="' + (q.handled ? "opacity:.55" : "") + '"><td>' + ts(q.created_at) + "</td>" +
-            '<td><span class="status ' + (q.kind === "proposal" ? "confirmed" : "submitted") + '">' + (q.kind === "proposal" ? "Proposal" : "Enquiry") + "</span></td>" +
+            '<td><span class="status ' + (q.kind === "proposal" ? "confirmed" : q.kind === "brochure" ? "completed" : "submitted") + '">' + ({ proposal: "Proposal", brochure: "Brochure" }[q.kind] || "Enquiry") + "</span></td>" +
             "<td><strong>" + esc(q.name) + "</strong>" + (q.organization ? '<div class="muted">' + esc(q.organization) + "</div>" : "") +
             '<div class="muted"><a href="mailto:' + esc(q.email) + '">' + esc(q.email) + "</a> " + esc(q.phone) + (q.kingschat ? " · KingsChat " + esc(q.kingschat) : "") + "</div>" +
             (extra(q) ? '<div class="muted">' + esc(extra(q)) + "</div>" : "") + "</td>" +

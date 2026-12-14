@@ -9,3 +9,4 @@ tests/shots/
 .pytest_cache/
 server.log
 *.docx
+brochure/brochure.html

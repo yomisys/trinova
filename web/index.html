@@ -33,12 +33,7 @@
           <p class="hero-sub">A transformational development institute enabling individuals, teams and organisations to achieve exceptional performance through deep, sustainable transformation, beginning with their people.</p>
           <div class="hero-actions">
             <a class="btn btn-gold" href="/register">Register your organisation <span data-icon="arrow"></span></a>
-            <a class="btn btn-ghost" href="/programmes">Explore programmes</a>
-          </div>
-          <div class="hero-proof">
-            <div><strong>4</strong><span>progressive tiers</span></div>
-            <div><strong>30+</strong><span>leadership modules</span></div>
-            <div><strong>3</strong><span>delivery formats</span></div>
+            <a class="btn btn-ghost" href="/brochure">Request the brochure</a>
           </div>
         </div>
         <div class="spheres" aria-hidden="true">
@@ -107,33 +102,15 @@
             <p class="eyebrow">Programmes</p>
             <h2 id="prog-title">Four tiers, one transformation journey</h2>
           </div>
-          <p class="lede">Register your organisation for a single tier or take your people through the complete four-week journey. Every programme runs in person, virtually or as a hybrid.</p>
+          <p class="lede">From personal excellence to enterprise-wide change. Full programme details are in the TriNova brochure.</p>
         </div>
         <div class="prog-grid" id="prog-grid">
           <div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>
         </div>
-        <p class="center" style="margin-top:36px"><a class="btn btn-outline" href="/programmes">View all programmes and dates <span data-icon="arrow"></span></a></p>
+        <p class="center row-actions" style="margin-top:36px;justify-content:center"><a class="btn btn-outline" href="/programmes">View programmes and dates <span data-icon="arrow"></span></a><a class="btn btn-dark" href="/brochure">Request the brochure</a></p>
       </div>
     </section>
 
-    <section class="section section-dark" aria-labelledby="how-title">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <div>
-            <p class="eyebrow">How it works</p>
-            <h2 id="how-title">Register your organisation in minutes</h2>
-          </div>
-          <p class="lede">One account for your organisation. Book seats for your teams, name your participants and follow every registration from your portal.</p>
-        </div>
-        <ol class="steps reveal">
-          <li><h3>Create your organisation account</h3><p>Your company details and a main contact. It takes about two minutes.</p></li>
-          <li><h3>Choose a programme and date</h3><p>Pick an open cohort, or ask for in-house dates that suit your team.</p></li>
-          <li><h3>Add your participants</h3><p>Name your delegates now or later. Paste a list straight from a spreadsheet.</p></li>
-          <li><h3>Receive confirmation</h3><p>Our team confirms your seats, venue and joining details by email.</p></li>
-        </ol>
-        <p style="margin-top:36px"><a class="btn btn-gold" href="/register">Start registration <span data-icon="arrow"></span></a></p>
-      </div>
-    </section>
 
     <section class="section section-white" aria-labelledby="dates-title">
       <div class="wrap">
@@ -160,25 +137,6 @@
       </div>
     </section>
 
-    <section class="section" aria-labelledby="ins-title">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <div>
-            <p class="eyebrow">Insights</p>
-            <h2 id="ins-title">Perspectives on people and progress</h2>
-          </div>
-        </div>
-        <a class="article-card reveal" href="/insights/human-capital">
-          <img src="/assets/spheres-art.svg" alt="" loading="lazy">
-          <div class="body">
-            <div class="tags"><span class="tag">National Development</span><span class="tag">Skills Development</span></div>
-            <h3>Human Capital: The Foundation of National Growth</h3>
-            <p class="muted">Investing in people, skills and lifelong learning builds a productive, resilient and future-ready workforce that drives sustainable national development.</p>
-            <span class="text-link">Read article <span data-icon="arrow"></span></span>
-          </div>
-        </a>
-      </div>
-    </section>
 
     <section class="section-tight" style="padding-top:0">
       <div class="wrap">
@@ -219,9 +177,6 @@
         '<div class="tier"><span>' + TN.esc(p.tier) + '</span><span class="chip ' + p.sphere + '">' + TN.esc(TN.SPHERE[p.sphere]) + "</span></div>" +
         '<h3><a href="/programmes/' + p.slug + '">' + TN.esc(p.name) + "</a></h3>" +
         "<p>" + TN.esc(p.tagline) + "</p>" +
-        '<ul class="prog-meta">' +
-        "<li>" + TN.icon("users") + "<span>" + TN.esc(p.audience) + "</span></li>" +
-        "<li>" + TN.icon("clock") + "<span>" + TN.esc(p.duration) + " &middot; " + TN.esc(p.format) + "</span></li></ul>" +
         '<div class="next">' + (next ? "Next cohort: <strong>" + TN.esc(TN.fmtRange(next.start_date, next.end_date)) + "</strong> &middot; " + TN.esc(next.mode) : "Dates on request &middot; in-house delivery available") + "</div>" +
         "</article>";
     }

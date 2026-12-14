@@ -123,9 +123,10 @@ def start_session(con, resp, user_id):
 
 
 def programme_dict(r):
+    # Modules, outcomes and the Legacy Masterclass line live in the brochure, not the public site.
     d = dict(r)
-    d["outcomes"] = json.loads(d["outcomes"])
-    d["modules"] = json.loads(d["modules"])
+    for k in ("outcomes", "modules", "special"):
+        d.pop(k, None)
     return d
 
 
@@ -245,7 +246,7 @@ class EnquiryIn(BaseModel):
     phone: str = Field("", max_length=40)
     interest: str = Field("", max_length=120)
     message: str = Field("", max_length=4000)
-    kind: str = Field("enquiry", pattern="^(enquiry|proposal)$")
+    kind: str = Field("enquiry", pattern="^(enquiry|proposal|brochure)$")
     kingschat: str = Field("", max_length=60)
     country: str = Field("", max_length=80)
     sector: str = Field("", max_length=80)
@@ -350,14 +351,26 @@ def enquiry(body: EnquiryIn, request: Request, con=Depends(get_db)):
                  clean(body.interest), clean(body.message, 4000), body.kind, clean(body.kingschat),
                  clean(body.country), clean(body.sector), clean(body.org_size), clean(body.timeline), db.now()))
     con.commit()
-    label = "proposal request" if body.kind == "proposal" else "enquiry"
+    label = {"proposal": "proposal request", "brochure": "brochure request"}.get(body.kind, "enquiry")
     details = "\n".join("%s: %s" % (k, v) for k, v in (
         ("KingsChat", body.kingschat), ("Country", body.country), ("Sector", body.sector),
         ("People involved", body.org_size), ("Start", body.timeline)) if v)
     mailer.send(mailer.admin_address(), "New %s from %s" % (label, body.name),
                 "%s (%s)\n%s %s\nInterest: %s\n%s\n\n%s" % (body.name, body.organization, body.email, body.phone,
                                                             body.interest, details, body.message))
+    if body.kind == "brochure":
+        return {"ok": True, "brochure_url": brochure_url()}
     return {"ok": True}
+
+
+def brochure_url():
+    """TRINOVA_BROCHURE_URL (e.g. a shared Drive link) wins; else a PDF dropped into web/assets."""
+    url = os.environ.get("TRINOVA_BROCHURE_URL", "").strip()
+    if url:
+        return url
+    if os.path.exists(os.path.join(WEB, "assets", "trinova-brochure.pdf")):
+        return "/assets/trinova-brochure.pdf"
+    return ""
 
 
 # ---------- auth ----------
@@ -803,7 +816,7 @@ def programme_page(slug: str, con=Depends(get_db)):
 
 for _route, _file in (("/about", "about.html"), ("/register", "register.html"), ("/login", "login.html"),
                       ("/portal", "portal.html"), ("/admin", "admin.html"), ("/contact", "contact.html"),
-                      ("/who-we-serve", "who-we-serve.html"), ("/engagements", "engagements.html"),
+                      ("/who-we-serve", "who-we-serve.html"), ("/engagements", "engagements.html"), ("/brochure", "brochure.html"),
                       ("/insights/human-capital", "insights/human-capital.html")):
     app.add_api_route(_route, (lambda f: (lambda: page(f)))(_file), include_in_schema=False, methods=["GET"])
 

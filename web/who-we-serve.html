@@ -21,7 +21,7 @@
         <p class="crumbs"><a href="/">Home</a> / Who we serve</p>
         <p class="eyebrow">Who we serve</p>
         <h1>Every sector runs on <em style="color:var(--gold)">its people.</em></h1>
-        <p class="lede">We work with organisations of every size and every background, in every country. Find your sector to see the challenge we most often meet there and where your journey usually begins.</p>
+        <p class="lede">We work with organisations of every size and every background, in every country.</p>
       </div>
     </section>
 
@@ -34,8 +34,8 @@
     <section class="section-tight" style="padding-top:0">
       <div class="wrap">
         <div class="cta-band">
-          <div><h2>Not sure where to start?</h2><p>Tell us about your organisation and we will recommend a starting point, or send a written proposal.</p></div>
-          <div class="acts"><a class="btn btn-gold" href="/engagements#proposal">Request a proposal</a><a class="btn btn-ghost" href="/programmes">See all programmes</a></div>
+          <div><h2>Not sure where to start?</h2><p>Request the brochure for full programme details, or ask us for a written proposal.</p></div>
+          <div class="acts"><a class="btn btn-gold" href="/engagements#proposal">Request a proposal</a><a class="btn btn-ghost" href="/brochure">Request the brochure</a></div>
         </div>
       </div>
     </section>
@@ -44,32 +44,13 @@
   <script src="/js/site.js"></script>
   <script>
   (function () {
-    var P = {
-      t1: ["introduction-to-transformation", "Introduction to Transformation"],
-      t2: ["leadership-pipeline", "Leadership Pipeline"],
-      t3: ["executive-transformation", "Executive Transformation"],
-      t4: ["enterprise-transformation", "Enterprise-Wide Transformation"],
-      cj: ["complete-transformation-journey", "The Complete Transformation Journey"]
-    };
-    var S = [
-      ["Corporations and multinationals", "Technical experts promoted into management without preparation, and a thin bench of successors at the top.", "t2", "Tier 2 for managers, then a Tier 3 retreat for the executive team."],
-      ["Banks and financial services", "Fast growth, strict regulation and branch networks that depend on the quality of every unit manager.", "t2", "An in-house Leadership Pipeline for branch and unit managers."],
-      ["Energy and natural resources", "High-stakes operations where culture, safety and leadership composure are tested under pressure.", "t3", "An Executive Transformation retreat, followed by enterprise-wide work."],
-      ["Government and the public sector", "Reform agendas that stall because culture and accountability have not changed with the policy.", "cj", "The Complete Journey, or a tailored sector engagement."],
-      ["Development partners and NGOs", "Capacity-building budgets that need lasting results, not one-off workshops.", "t4", "Enterprise-Wide Transformation with measurement built in."],
-      ["Schools, universities and training bodies", "Leaders and staff who shape the next generation but rarely receive leadership development themselves.", "t1", "Introduction to Transformation for all staff, then the Leadership Pipeline."],
-      ["Professional bodies and associations", "Members who want structured, recognised development that goes beyond technical skills.", "t2", "Open cohorts for members, or a dedicated cohort for your council."],
-      ["Faith-based organisations", "Growing organisations that need the same leadership and management discipline as any institution.", "t1", "Introduction to Transformation, then the Leadership Pipeline."],
-      ["SMEs and growing businesses", "Founders carrying every decision while the team grows faster than its leaders.", "t1", "Seats on open cohorts, starting with Tier 1 or Tier 2."]
-    ];
+    var S = ["Corporations and multinationals", "Banks and financial services", "Energy and natural resources",
+      "Government and the public sector", "Development partners and NGOs", "Schools, universities and training bodies",
+      "Professional bodies and associations", "Faith-based organisations", "SMEs and growing businesses"];
     var esc = window.TN.esc;
     document.getElementById("sectors").innerHTML = S.map(function (s) {
-      var p = P[s[2]];
-      return '<article class="sector"><h3>' + esc(s[0]) + '</h3>' +
-        '<p class="lbl">The challenge</p><p>' + esc(s[1]) + '</p>' +
-        '<p class="lbl">Where to start</p><p>' + esc(s[3]) + '</p>' +
-        '<div class="acts"><a class="btn btn-outline btn-sm" href="/programmes/' + p[0] + '">' + esc(p[1]) + '</a>' +
-        '<a class="btn btn-dark btn-sm" href="/engagements?sector=' + encodeURIComponent(s[0]) + '#proposal">Request a proposal</a></div></article>';
+      return '<article class="sector"><h3>' + esc(s) + '</h3>' +
+        '<div class="acts"><a class="btn btn-dark btn-sm" href="/engagements?sector=' + encodeURIComponent(s) + '#proposal">Request a proposal</a></div></article>';
     }).join("");
     window.TN.reveal && window.TN.reveal();
   })();

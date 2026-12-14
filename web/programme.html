@@ -47,20 +47,14 @@
         : '<div class="alert info">No public cohort is scheduled yet. Register your organisation and request in-house dates.</div>';
       document.getElementById("content").innerHTML =
         '<p class="eyebrow">Focus</p><p class="lede" style="color:var(--text);font-size:1.25rem;margin-bottom:36px">' + TN.esc(p.focus) + "</p>" +
-        (p.special ? '<div class="special">' + TN.icon("star") + TN.esc(p.special) + "</div>" : "") +
-        '<h2 style="font-size:1.7rem">What the programme covers</h2>' +
-        '<ul class="modules">' + p.modules.map(function (m, i) { return '<li><span class="n">' + (i + 1 < 10 ? "0" : "") + (i + 1) + "</span>" + TN.esc(m) + "</li>"; }).join("") + "</ul>" +
-        '<h2 style="font-size:1.7rem">What your organisation gains</h2>' +
-        '<ul class="outcomes">' + p.outcomes.map(function (o) { return "<li>" + TN.icon("check") + "<span>" + TN.esc(o) + "</span></li>"; }).join("") + "</ul>" +
+        '<div class="alert info" style="margin-bottom:36px">Modules, outcomes and formats are in the TriNova brochure. <a href="/brochure?programme=' + encodeURIComponent(p.name) + '">Request the brochure</a></div>' +
         '<h2 style="font-size:1.7rem" id="dates">Dates and registration</h2>' + cohorts;
       document.getElementById("aside").innerHTML =
         '<h3 style="margin-bottom:18px">At a glance</h3><dl>' +
         "<div><dt>Who it is for</dt><dd>" + TN.esc(p.audience) + "</dd></div>" +
-        "<div><dt>Format</dt><dd>" + TN.esc(p.format) + "</dd></div>" +
-        "<div><dt>Duration</dt><dd>" + TN.esc(p.duration) + "</dd></div>" +
-        (p.max_participants ? "<div><dt>Cohort size</dt><dd>Up to " + p.max_participants + " participants</dd></div>" : "") +
         "</dl>" +
         '<a class="btn btn-gold" href="/register?programme=' + p.slug + '">Register your organisation ' + TN.icon("arrow") + "</a>" +
+        '<a class="btn btn-outline" href="/brochure?programme=' + encodeURIComponent(p.name) + '">Request the brochure</a>' +
         '<a class="btn btn-outline" href="/engagements?programme=' + encodeURIComponent(p.name) + '#proposal">Request a proposal</a>';
     }).catch(function (e) {
       document.getElementById("content").innerHTML = '<div class="alert bad">' + TN.esc(e.message) + ' <a href="/programmes">See all programmes</a></div>';
